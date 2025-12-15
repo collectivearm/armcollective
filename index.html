@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A.R.M Collective</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="A.R.M Collective – contemporary dance collective based in Budapest, exploring memory, migration, and human connection."
+  />
+
+  <!-- Minimal, elegant fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --bg-alt: #f0efeb;
+      --text: #111111;
+      --muted: #6f6f6f;
+      --accent: #111111;
+      --border-subtle: #dddddd;
+      --max-width: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 245, 242, 0.9);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-left {
+      font-family: "Playfair Display", serif;
+      font-size: 0.95rem;
+    }
+
+    .nav-right a {
+      margin-left: 1rem;
+      opacity: 0.7;
+    }
+
+    .nav-right a:hover {
+      opacity: 1;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+      gap: 3rem;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      max-width: 24rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 500;
+      transition: background 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: #f6f5f2;
+    }
+
+    .btn-outline {
+      border-style: dashed;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-media {
+      border-radius: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-alt);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .hero-media-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-placeholder {
+      border-radius: 1.2rem;
+      border: 1px dashed var(--border-subtle);
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .hero-image,
+    .hero-video {
+      border-radius: 1.2rem;
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      max-height: 320px;
+    }
+
+    .hero-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Section headings */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 3rem;
+    }
+
+    .body-text {
+      font-size: 0.95rem;
+      color: #2a2a2a;
+    }
+
+    .body-text p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    /* Repertoire */
+    .works-list {
+      display: grid;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .work {
+      border-top: 1px solid rgba(0,0,0,0.07);
+      padding-top: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+    }
+
+    .work-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .work-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+    }
+
+    .work-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .work-body {
+      font-size: 0.9rem;
+      color: #333333;
+    }
+
+    .work-credits {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Artists */
+    .artists {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+    }
+
+    .artist-card-main {
+      border-radius: 1.2rem;
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem 1.5rem;
+      background: #fdfdfb;
+    }
+
+    .artist-role {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .artist-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .artist-text {
+      font-size: 0.9rem;
+      color: #333333;
+    }
+
+    .artist-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .artists-secondary {
+      font-size: 0.85rem;
+      color: #444444;
+    }
+
+    .artists-secondary p {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 1.25rem;
+    }
+
+    .gallery-item {
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-alt);
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .gallery-item-inner {
+      border-radius: 0.8rem;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-img,
+    .gallery-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      font-size: 0.8rem;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      border: 0;
+      display: block;
+      border-radius: 0.8rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr);
+      gap: 3rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-label {
+      display: inline-block;
+      width: 80px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 1.5rem 1.25rem 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .section-grid,
+      .work,
+      .artists,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        position: static;
+      }
+
+      .nav {
+        padding-inline: 1rem;
+      }
+
+      section {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="nav-left">
+          A.R.M Collective
+        </div>
+        <div class="nav-right">
+          <a href="#about">About</a>
+          <a href="#repertoire">Repertoire</a>
+          <a href="#artists">Artists</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="hero-title">A.R.M Collective</div>
+          <div class="hero-sub">
+            Contemporary dance collective based in Budapest, exploring memory, migration, and human connection through movement.
+          </div>
+          <div class="hero-actions">
+            <a href="#repertoire" class="btn btn-solid">View repertoire</a>
+            <a href="#contact" class="btn btn-outline">Bookings &amp; contact</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-media-label">Hero media</div>
+
+          <!--
+            OPTION A – HERO IMAGE
+            1. Upload an image to your repo in a folder called "media".
+            2. Example file: media/sonder_still.jpg
+            3. Then change the src below to your file.
+          -->
+          <!--
+          <img
+            src="media/sonder_still.jpg"
+            alt="Still from Sonder"
+            class="hero-image"
+          />
+          -->
+
+          <!--
+            OPTION B – HERO VIDEO (LOCAL FILE)
+            1. Upload a small .mp4 to media/, e.g. media/sonder_clip.mp4
+            2. Uncomment the <video> block and set the src to your file.
+          -->
+          <!--
+          <video
+            class="hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+          >
+            <source src="media/sonder_clip.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          -->
+
+          <!-- Default placeholder if you haven't added media yet -->
+          <div class="hero-placeholder">
+            Add a still image or a short video from<br />
+            <strong>&ldquo;Sonder&rdquo;</strong> or <strong>&ldquo;Citizens of Nowhere&rdquo;</strong> here.<br /><br />
+            Replace this block by uncommenting the image or video code in the HTML.
+          </div>
+
+          <div class="hero-note">
+            This space is intentionally minimal – letting your movement and imagery speak first.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-label">About</div>
+        <div class="section-grid">
+          <div>
+            <h2 class="section-title">Artists Redefining Movement</h2>
+          </div>
+          <div class="body-text">
+            <p>
+              A.R.M Collective is a contemporary dance collective based in Budapest. Our work weaves together dance, performance art, and theatrical elements to explore themes such as memory, migration, identity, and the invisible stories we carry in our bodies.
+            </p>
+            <p>
+              We create intimate, physical, and emotionally honest pieces that invite audiences into a shared space of reflection and connection. Through close collaborations with dancers, musicians, and visual artists, A.R.M Collective builds performances that feel alive, present, and deeply human.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPERTOIRE -->
+      <section id="repertoire">
+        <div class="section-label">Repertoire</div>
+        <h2 class="section-title">Selected Works</h2>
+
+        <div class="works-list">
+          <!-- Sonder -->
+          <article class="work">
+            <div>
+              <div class="work-header">
+                <div class="work-title">Sonder</div>
+                <div class="work-meta">Duet &mdash; Work in progress</div>
+              </div>
+              <div class="work-body">
+                <p>
+                  <em>Sonder</em> explores the quiet weight of the past and the intimate distance between two people who once shared everything.
+                  Two blindfolded dancers navigate memory, loss, and the tension between holding on and letting go.
+                </p>
+                <p>
+                  Through five chapters &mdash; from an opening embrace to a final separation &mdash; the work moves between physical closeness,
+                  fragmented flashbacks, and a final choice to see or remain in the dark.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="work-body">
+                <p><strong>Format:</strong> Duet</p>
+                <p><strong>Themes:</strong> memory, intimacy, letting go, unseen emotional weight</p>
+                <div class="work-credits">
+                  <div><strong>Choreography:</strong> A.R.M Collective</div>
+                  <div><strong>Dancers:</strong> Duet cast</div>
+                  <div><strong>Status:</strong> Available for festivals / showings</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Citizens of Nowhere -->
+          <article class="work">
+            <div>
+              <div class="work-header">
+                <div class="work-title">Citizens of Nowhere</div>
+                <div class="work-meta">Duet</div>
+              </div>
+              <div class="work-body">
+                <p>
+                  <em>Citizens of Nowhere</em> inhabits the in-between space of migration: the feeling of not fully belonging here or there.
+                  The piece moves through fragments of memory, displacement, and resilience, tracing bodies that are constantly negotiating visibility,
+                  safety, and the right to exist.
+                </p>
+                <p>
+                  Using a physical and emotionally charged movement language, the work reveals what it means to build a life between borders,
+                  languages, and cultural landscapes.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="work-body">
+                <p><strong>Format:</strong> Duet</p>
+                <p><strong>Themes:</strong> migration, belonging, identity, displacement</p>
+                <div class="work-credits">
+                  <div><strong>Concept &amp; Choreography:</strong> A.R.M Collective</div>
+                  <div><strong>Performers:</strong> Duet cast</div>
+                  <div><strong>Status:</strong> Available for touring / presentations</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ARTISTS -->
+      <section id="artists">
+        <div class="section-label">Artists</div>
+        <div class="artists">
+          <div class="artist-card-main">
+            <div class="artist-role">Artistic Direction &amp; Choreography</div>
+            <div class="artist-name">A.R.M Collective</div>
+            <div class="artist-text">
+              <p>
+                A.R.M Collective brings together dancers and collaborators from different backgrounds to explore how personal and collective histories
+                are written into the body.
+              </p>
+              <p>
+                The work often draws from lived experiences of migration, shifting geographies, and the negotiation of identity in new contexts,
+                blending contemporary dance with performance art and subtle theatricality.
+              </p>
+            </div>
+            <div class="artist-note">
+              Detailed artist biographies can be added here as the collective grows, including guest performers and collaborators.
+            </div>
+          </div>
+
+          <div class="artists-secondary">
+            <p>
+              This space can hold short biographies of key dancers, composers, or visual collaborators. For now, it remains intentionally minimal,
+              leaving room for future names, projects, and partnerships.
+            </p>
+            <p>
+              You can also use this section to mention residencies, festivals, or institutions you have worked with.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="section-label">Media &amp; Gallery</div>
+        <h2 class="section-title">Stills, Fragments, Echoes</h2>
+        <div class="body-text">
+          <p>
+            A selection of performance and rehearsal images, documenting the evolving language of A.R.M Collective on stage and in the studio.
+            Replace the placeholders below with your own photos or embedded video stills.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- IMAGE EXAMPLE -->
+          <div class="gallery-item">
+            <div class="gallery-item-inner">
+              <!--
+                To use:
+                1. Upload an image to media/, e.g. media/sonder_still.jpg
+                2. Change src below to that path.
+              -->
+              <!-- Example: <img src="media/sonder_still.jpg" alt="Sonder still" class="gallery-img" /> -->
+              <div class="hero-placeholder">
+                Image placeholder &mdash; still from <em>Sonder</em>.
+              </div>
+            </div>
+            <div class="gallery-caption">
+              Still frame from <em>Sonder</em>.
+            </div>
+          </div>
+
+          <!-- IMAGE EXAMPLE -->
+          <div class="gallery-item">
+            <div class="gallery-item-inner">
+              <!-- Example: <img src="media/citizens_still.jpg" alt="Citizens of Nowhere still" class="gallery-img" /> -->
+              <div class="hero-placeholder">
+                Image placeholder &mdash; still from <em>Citizens of Nowhere</em>.
+              </div>
+            </div>
+            <div class="gallery-caption">
+              Still frame from <em>Citizens of Nowhere</em>.
+            </div>
+          </div>
+
+          <!-- VIDEO EXAMPLE (LOCAL OR YOUTUBE/VIMEO) -->
+          <div class="gallery-item">
+            <div class="gallery-item-inner">
+              <!--
+                OPTION A – LOCAL VIDEO
+                1. Upload e.g. media/sonder_clip.mp4
+                2. Uncomment the <video> code below and set the src.
+              -->
+              <!--
+              <video
+                class="gallery-video"
+                controls
+                playsinline
+              >
+                <source src="media/sonder_clip.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              -->
+
+              <!--
+                OPTION B – YOUTUBE OR VIMEO EMBED
+                Replace the src value with your real video URL.
+              -->
+              <!--
+              <div class="video-container">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID"
+                  height="220"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              -->
+
+              <div class="hero-placeholder">
+                Video placeholder &mdash; short clip or trailer.
+              </div>
+            </div>
+            <div class="gallery-caption">
+              Short video clip or trailer from a performance.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-label">Bookings &amp; Contact</div>
+        <div class="contact-grid">
+          <div>
+            <h2 class="section-title">Connect</h2>
+            <div class="body-text">
+              <p>
+                For performance bookings, festival invitations, residencies, workshops, or collaborations,
+                please reach out via email or Instagram.
+              </p>
+            </div>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email</span>
+                <a href="mailto:collectivearm@gmail.com">collectivearm@gmail.com</a>
+              </li>
+              <li>
+                <span class="contact-label">Instagram</span>
+                <a href="https://www.instagram.com/a.r.m_collective" target="_blank" rel="noreferrer">
+                  @a.r.m_collective
+                </a>
+              </li>
+              <li>
+                <span class="contact-label">Base</span>
+                Budapest, Hungary
+              </li>
+            </ul>
+
+            <div class="contact-note">
+              Please include basic details about your project, dates, and location when you write.
+            </div>
+          </div>
+
+          <div class="body-text">
+            <p>
+              You can later embed a simple contact form here using a third-party service (like Formspree or Netlify Forms) without needing a backend.
+              For now, email remains the most direct and reliable way to reach the collective.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <span>&copy; <span id="year"></span> A.R.M Collective.</span>
+          <span>Artists Redefining Movement.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
